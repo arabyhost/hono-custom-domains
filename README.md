@@ -4,6 +4,8 @@ Let the customers of your [Hono](https://hono.dev) app use their own domains. Th
 inboxes: it cleans the name a customer typed, looks at the DNS, and says in one sentence which record is missing or wrong.
 Then it finds the customer that belongs to a request.
 
+The whole subject, with or without this package: [custom domains for SaaS, step by step](https://arabyhost.com/en/guides/custom-domains-for-saas/).
+
 ```sh
 npm install hono-custom-domains
 ```

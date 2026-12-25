@@ -1,9 +1,9 @@
 {
   "name": "hono-custom-domains",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Let the customers of a Hono app connect their own domains: clean the name, say which DNS record is missing, find the customer of a request",
   "keywords": ["hono", "hono-middleware", "custom-domains", "dns", "multi-tenant", "saas", "caddy", "cloudflare-workers", "idn", "arabyhost"],
-  "homepage": "https://github.com/arabyhost/hono-custom-domains#readme",
+  "homepage": "https://arabyhost.com/en/guides/custom-domains-for-saas/",
   "repository": { "type": "git", "url": "git+https://github.com/arabyhost/hono-custom-domains.git" },
   "bugs": "https://github.com/arabyhost/hono-custom-domains/issues",
   "author": "ArabyHost <support@arabyhost.com>",
