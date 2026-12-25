@@ -5,7 +5,7 @@ inboxes: it cleans the name a customer typed, looks at the DNS, and says in one 
 Then it finds the customer that belongs to a request.
 
 ```sh
-npm install github:arabyhost/hono-custom-domains#v1.0.0
+npm install hono-custom-domains
 ```
 
 ```js
