@@ -1,0 +1,54 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "40 6 * * 2"
+
+permissions:
+  contents: read
+
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { node: 20, hono: 4.6.0 }
+          - { node: 22, hono: 4 }
+          - { node: 22, hono: 5 }
+          - { node: 24, hono: 5 }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install --no-audit --no-fund && npm install --no-save --no-audit --no-fund hono@${{ matrix.hono }}
+      - run: npm test
+      - run: npm run types
+
+  runtimes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@v2
+      - uses: denoland/setup-deno@v2
+      - run: npm install --no-audit --no-fund
+      - name: Bun
+        run: |
+          echo "import app from './test/smoke/app.js'; Bun.serve({ port: 3101, fetch: app.fetch })" > bun.js
+          bun bun.js & bash test/smoke/run.sh http://localhost:3101
+      - name: Deno
+        run: |
+          echo "import app from './test/smoke/app.js'; Deno.serve({ port: 3102 }, app.fetch)" > deno.js
+          deno run --allow-net --allow-env --allow-read deno.js & bash test/smoke/run.sh http://localhost:3102
+      - name: Cloudflare Workers (workerd)
+        run: |
+          echo '{ "name": "smoke", "main": "test/smoke/app.js", "compatibility_date": "2026-10-01" }' > wrangler.json
+          npx --yes wrangler@4 dev --port 3103 --ip 127.0.0.1 > wrangler.log 2>&1 & bash test/smoke/run.sh http://localhost:3103 || { cat wrangler.log; exit 1; }
